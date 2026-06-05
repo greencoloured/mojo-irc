@@ -9,8 +9,6 @@ use Parse::IRC   ();
 use Scalar::Util ();
 use Unicode::UTF8;
 use constant DEBUG        => $ENV{MOJO_IRC_DEBUG}     || 0;
-use constant DEFAULT_CERT => $ENV{MOJO_IRC_CERT_FILE} || catfile dirname(__FILE__), 'mojo-irc-client.crt';
-use constant DEFAULT_KEY  => $ENV{MOJO_IRC_KEY_FILE}  || catfile dirname(__FILE__), 'mojo-irc-client.key';
 
 our $VERSION = '0.47';
 
@@ -80,8 +78,8 @@ sub connect {
   if (my $tls = $self->tls) {
     push @extra, tls         => 1;
     push @extra, tls_ca      => $tls->{ca} if $tls->{ca};  # not sure why this should be supported, but adding it anyway
-    push @extra, tls_cert    => $tls->{cert} || DEFAULT_CERT;
-    push @extra, tls_key     => $tls->{key}  || DEFAULT_KEY;
+    push @extra, tls_cert    => $tls->{cert};
+    push @extra, tls_key     => $tls->{key};
     push @extra, tls_verify  => 0x00                      if $tls->{insecure};    # Mojolicious < 9.0
     push @extra, tls_options => {SSL_verify_mode => 0x00} if $tls->{insecure};    # Mojolicious >= 9.0
   }
